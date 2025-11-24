@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart | Customer Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eafbee, #f3faff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+    }
+
+    .contact-box, .faq-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .contact-box:hover, .faq-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .contact-box h2, .faq-box h2 {
+      color: #27ae60;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid #ccebd7;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #2ecc71;
+      box-shadow: 0 0 8px rgba(46,204,113,0.4);
+    }
+
+    button {
+      background: #2ecc71;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #27ae60;
+    }
+
+    .contact-info {
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+
+    .contact-info p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .contact-info span {
+      color: #27ae60;
+      font-size: 1.3rem;
+    }
+
+    /* FAQ Section */
+    .faq-item {
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      cursor: pointer;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    .faq-question:hover {
+      color: #27ae60;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 8px;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FreshMart Customer Service</h1>
+    <p>We’re here to help — reach out to us anytime!</p>
+  </header>
+
+  <div class="container">
+    <!-- Contact Form Section -->
+    <div class="contact-box">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="text" placeholder="Subject" />
+        <textarea rows="5" placeholder="Your Message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <p><span>📍</span> 45 Greenway Road, Mumbai, India</p>
+        <p><span>📞</span> +91 98765 43210</p>
+        <p><span>✉️</span> support@freshmart.com</p>
+        <p><span>🕒</span> Mon - Sat: 9:00 AM - 8:00 PM</p>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-box">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-question">How can I check my order status?</div>
+        <div class="faq-answer">You can check your order status by logging into your FreshMart account and visiting the “My Orders” section.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What is FreshMart’s return policy?</div>
+        <div class="faq-answer">FreshMart allows returns within 7 days for unopened and undamaged products with a valid receipt.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Do you offer same-day delivery?</div>
+        <div class="faq-answer">Yes, same-day delivery is available in select cities for orders placed before 2 PM.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">How can I apply for a FreshMart membership?</div>
+        <div class="faq-answer">You can apply for a membership by visiting our Membership page and filling out the online application form.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Is customer support available on Sundays?</div>
+        <div class="faq-answer">Our customer support is available from Monday to Saturday, 9:00 AM - 8:00 PM.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 FreshMart Supermarket | Your Satisfaction, Our Priority 🌱
+  </footer>
+
+  <script>
+    const questions = document.querySelectorAll(".faq-question");
+
+    questions.forEach(q => {
+      q.addEventListener("click", () => {
+        const answer = q.nextElementSibling;
+        answer.style.display = answer.style.display === "block" ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>

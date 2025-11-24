@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMart | Store Locator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5fdf2, #e9f5ff);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .search-container {
+      margin: 30px auto;
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: 2px solid #2ecc71;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-container input:focus {
+      border-color: #27ae60;
+      box-shadow: 0 0 8px rgba(46,204,113,0.4);
+    }
+
+    .store-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      width: 90%;
+      margin: 0 auto 50px;
+    }
+
+    .store-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      padding: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .store-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .store-card h3 {
+      color: #27ae60;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .store-card p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .store-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: #2ecc71;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .store-card a:hover {
+      background: #27ae60;
+    }
+
+    footer {
+      background-color: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FreshMart Store Locator</h1>
+    <p>Find the nearest FreshMart near you!</p>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchBox" placeholder="Search by city or area...">
+  </div>
+
+  <div class="store-list" id="storeList">
+    <div class="store-card" data-city="mumbai">
+      <h3>FreshMart - Mumbai Central</h3>
+      <p><strong>Address:</strong> 45 Marine Drive, Mumbai</p>
+      <p><strong>Contact:</strong> +91 98765 43210</p>
+      <a href="https://maps.google.com?q=FreshMart+Marine+Drive+Mumbai" target="_blank">View on Map</a>
+    </div>
+
+    <div class="store-card" data-city="delhi">
+      <h3>FreshMart - Delhi Connaught Place</h3>
+      <p><strong>Address:</strong> 22 CP Circle, New Delhi</p>
+      <p><strong>Contact:</strong> +91 99887 66554</p>
+      <a href="https://maps.google.com?q=FreshMart+Connaught+Place+Delhi" target="_blank">View on Map</a>
+    </div>
+
+    <div class="store-card" data-city="bangalore">
+      <h3>FreshMart - Bangalore Indiranagar</h3>
+      <p><strong>Address:</strong> 12 MG Road, Indiranagar, Bengaluru</p>
+      <p><strong>Contact:</strong> +91 91234 56789</p>
+      <a href="https://maps.google.com?q=FreshMart+Indiranagar+Bangalore" target="_blank">View on Map</a>
+    </div>
+
+    <div class="store-card" data-city="pune">
+      <h3>FreshMart - Pune Koregaon Park</h3>
+      <p><strong>Address:</strong> 5 North Main Rd, Koregaon Park, Pune</p>
+      <p><strong>Contact:</strong> +91 97654 32109</p>
+      <a href="https://maps.google.com?q=FreshMart+Koregaon+Park+Pune" target="_blank">View on Map</a>
+    </div>
+
+    <div class="store-card" data-city="chennai">
+      <h3>FreshMart - Chennai T Nagar</h3>
+      <p><strong>Address:</strong> 9 South Street, T Nagar, Chennai</p>
+      <p><strong>Contact:</strong> +91 96543 21876</p>
+      <a href="https://maps.google.com?q=FreshMart+T+Nagar+Chennai" target="_blank">View on Map</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 FreshMart Supermarket | Designed with ❤️ for your convenience
+  </footer>
+
+  <script>
+    const searchBox = document.getElementById('searchBox');
+    const storeList = document.getElementById('storeList');
+    const stores = storeList.getElementsByClassName('store-card');
+
+    searchBox.addEventListener('keyup', function() {
+      const searchValue = searchBox.value.toLowerCase();
+      Array.from(stores).forEach(store => {
+        const city = store.dataset.city.toLowerCase();
+        const name = store.querySelector('h3').textContent.toLowerCase();
+        if (city.includes(searchValue) || name.includes(searchValue)) {
+          store.style.display = 'block';
+        } else {
+          store.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshmart Login</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(24, 90, 157, 0.15);
+            width: 100%;
+            max-width: 400px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .logo img {
+            height: 48px;
+            margin-right: 10px;
+        }
+        .logo span {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #185a9d;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            color: #185a9d;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            color: #185a9d;
+        }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #43cea2;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input[type="email"]:focus, input[type="password"]:focus {
+            border-color: #185a9d;
+            outline: none;
+        }
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .actions label {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #555;
+        }
+        .actions a {
+            color: #185a9d;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .actions a:hover {
+            text-decoration: underline;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+        }
+        .signup-link {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 1rem;
+        }
+        .signup-link a {
+            color: #43cea2;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <img src="./images/Freshmartlogo.png.png" alt="Supermarket Logo">
+            <span>FreshMart</span>
+        </div>
+        <h2>Login to Your Account</h2>
+        <form autocomplete="off">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+            </div>
+            <div class="actions">
+                <label>
+                    <input type="checkbox" name="remember"> Remember me
+                </label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div class="signup-link">
+            New to SuperMart? <a href="#">Create an account</a>
+        </div>
+    </div>
+</body>
+</html>

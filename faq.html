@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreshMart - FAQ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f8f8f8 100%);
+            margin: 0;
+        }
+        header {
+            background: linear-gradient(90deg, #43ea7c 0%, #4CAF50 100%);
+            color: #fff;
+            padding: 32px 0 24px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(76,175,80,0.08);
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(76,175,80,0.10);
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+        .faq-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .faq-item {
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: box-shadow 0.2s;
+            border-radius: 8px;
+        }
+        .faq-item.active {
+            box-shadow: 0 2px 12px rgba(76,175,80,0.08);
+            background: #f1f8e9;
+        }
+        .faq-question {
+            font-weight: 700;
+            color: #388e3c;
+            cursor: pointer;
+            padding: 18px 0;
+            position: relative;
+            font-size: 1.15rem;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .faq-question::after {
+            content: '\25BC';
+            font-size: 1rem;
+            color: #4CAF50;
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            margin: 0 0 18px 0;
+            color: #555;
+            display: none;
+            font-size: 1rem;
+            padding-left: 8px;
+            animation: fadeIn 0.4s;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .faq-search {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 32px;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .faq-search:focus {
+            border-color: #4CAF50;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 16px 8px; }
+            h1 { font-size: 1.5rem; }
+            .faq-question { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FreshMart Supermarket - Frequently Asked Questions</h1>
+    </header>
+    <div class="container">
+        <input type="text" class="faq-search" placeholder="Search FAQs...">
+        <ul class="faq-list">
+            <li class="faq-item">
+                <div class="faq-question">What are FreshMart's opening hours?</div>
+                <div class="faq-answer">FreshMart is open daily from 8:00 AM to 10:00 PM, including weekends and public holidays.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Do you offer home delivery?</div>
+                <div class="faq-answer">Yes, FreshMart offers home delivery for online orders. Delivery charges may apply based on your location and order value.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">How can I contact customer support?</div>
+                <div class="faq-answer">You can reach our customer support at <a href="mailto:support@freshmart.com">support@freshmart.com</a> or call us at (123) 456-7890.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Are there any loyalty programs?</div>
+                <div class="faq-answer">Yes, FreshMart has a loyalty program. Sign up in-store or online to earn points and enjoy exclusive discounts.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Can I return or exchange products?</div>
+                <div class="faq-answer">Products can be returned or exchanged within 7 days of purchase with a valid receipt, subject to our return policy.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Do you have organic products?</div>
+                <div class="faq-answer">Yes, FreshMart offers a wide range of certified organic fruits, vegetables, and grocery items.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Is there parking available at FreshMart?</div>
+                <div class="faq-answer">Ample free parking is available for all FreshMart customers at our store locations.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Can I order online and pick up in-store?</div>
+                <div class="faq-answer">Absolutely! Choose the "Click & Collect" option during checkout to pick up your order at your preferred FreshMart location.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">How do I apply for a job at FreshMart?</div>
+                <div class="faq-answer">Visit our Careers page or inquire at the customer service desk in-store for current job openings and application details.</div>
+            </li>
+            <li class="faq-item">
+                <div class="faq-question">Are there special discounts for seniors?</div>
+                <div class="faq-answer">Yes, seniors enjoy special discounts every Tuesday. Please bring a valid ID to avail the offer.</div>
+            </li>
+        </ul>
+    </div>
+    <script>
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(function(q){
+            q.addEventListener('click', function(){
+                var item = q.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // FAQ search filter
+        document.querySelector('.faq-search').addEventListener('input', function(e){
+            var val = e.target.value.toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(function(item){
+                var question = item.querySelector('.faq-question').textContent.toLowerCase();
+                var answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                if(question.includes(val) || answer.includes(val)){
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

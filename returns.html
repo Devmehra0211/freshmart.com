@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart | Returns & Refunds</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0fff5, #f3faff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    .section {
+      width: 90%;
+      max-width: 1100px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+    }
+
+    .policy-box, .form-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .policy-box:hover, .form-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: #27ae60;
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+      color: #444;
+    }
+
+    ul li::before {
+      content: "✔";
+      color: #2ecc71;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, textarea {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid #ccebd7;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2ecc71;
+      box-shadow: 0 0 8px rgba(46,204,113,0.4);
+    }
+
+    button {
+      background: #2ecc71;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #27ae60;
+    }
+
+    .faq-section {
+      width: 90%;
+      max-width: 900px;
+      margin: 60px auto;
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 15px;
+      transition: all 0.3s;
+    }
+
+    .faq-question {
+      font-weight: 600;
+      cursor: pointer;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 10px;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: #2ecc71;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FreshMart Returns & Refunds</h1>
+    <p>Hassle-free returns, easy refunds — because your satisfaction matters!</p>
+  </header>
+
+  <section class="section">
+    <div class="policy-box">
+      <h2>Our Return Policy</h2>
+      <p>At FreshMart, we want you to love every product you buy. If you're not satisfied, we’re here to help. Please review our return policy below:</p>
+      <ul>
+        <li>Returns are accepted within <strong>7 days</strong> of purchase.</li>
+        <li>Products must be <strong>unused and unopened</strong>.</li>
+        <li>A valid <strong>purchase receipt or order number</strong> is required.</li>
+        <li>Perishable goods (like fruits, vegetables, dairy, etc.) cannot be returned.</li>
+        <li>Refunds are processed within <strong>5–7 business days</strong> after approval.</li>
+      </ul>
+      <p>If you believe your product is damaged or incorrect, please contact us within 24 hours of delivery for a quick resolution.</p>
+    </div>
+
+    <div class="form-box">
+      <h2>Return Request Form</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="text" placeholder="Order Number" required />
+        <select required>
+          <option value="">Select Reason for Return</option>
+          <option value="damaged">Received Damaged Product</option>
+          <option value="wrong">Wrong Item Delivered</option>
+          <option value="expired">Expired Product</option>
+          <option value="other">Other</option>
+        </select>
+        <textarea rows="5" placeholder="Describe the issue..." required></textarea>
+        <button type="submit">Submit Return Request</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-question">How long does it take to process a refund? <span>➕</span></div>
+      <div class="faq-answer">Refunds typically take 5–7 business days to process after the returned product is received and inspected.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Can I return items without a receipt? <span>➕</span></div>
+      <div class="faq-answer">Unfortunately, a valid receipt or order number is required for all returns to ensure quick and accurate processing.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">Are perishable goods eligible for return? <span>➕</span></div>
+      <div class="faq-answer">Due to health and safety reasons, perishable items like fresh produce, dairy, and meat are non-returnable.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">How do I contact customer support for returns? <span>➕</span></div>
+      <div class="faq-answer">You can contact our support team at <strong>support@freshmart.com</strong> or call <strong>+91 98765 43210</strong> for assistance.</div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 FreshMart Supermarket | Easy Returns, Honest Service 🌱
+  </footer>
+
+  <script>
+    const faqQuestions = document.querySelectorAll(".faq-question");
+
+    faqQuestions.forEach(q => {
+      q.addEventListener("click", () => {
+        const answer = q.nextElementSibling;
+        const symbol = q.querySelector("span");
+        const open = answer.style.display === "block";
+
+        document.querySelectorAll(".faq-answer").forEach(a => a.style.display = "none");
+        document.querySelectorAll(".faq-question span").forEach(s => s.textContent = "➕");
+
+        if (!open) {
+          answer.style.display = "block";
+          symbol.textContent = "➖";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

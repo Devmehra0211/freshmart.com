@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>freshmart — Payment</title>
+    <style>
+        :root{
+            --accent:#2bb673;
+            --muted:#6b7280;
+            --bg:#f6f7f9;
+            --card:#ffffff;
+            --danger:#e53e3e;
+            --glass: rgba(255,255,255,0.6);
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            min-height:100vh;
+            background:
+                linear-gradient(180deg, rgba(43,182,115,0.06), rgba(43,182,115,0.02)),
+                var(--bg);
+            color:#111827;
+            padding:28px;
+            display:flex;
+            align-items:flex-start;
+            justify-content:center;
+            gap:20px;
+        }
+        .container{
+            width:100%;
+            max-width:1100px;
+            display:grid;
+            grid-template-columns: 1fr 380px;
+            gap:24px;
+            align-items:start;
+        }
+
+        header.brand{
+            grid-column:1/-1;
+            display:flex;
+            align-items:center;
+            gap:14px;
+            margin-bottom:4px;
+        }
+        .logo {
+            width:54px;height:54px;border-radius:10px;
+            background:linear-gradient(135deg,var(--accent),#7be3ad);
+            display:grid;place-items:center;color:white;font-weight:700;font-size:20px;
+            box-shadow:0 6px 18px rgba(43,182,115,0.16);
+        }
+        h1{margin:0;font-size:1.125rem}
+        p.lead{margin:2px 0 0;color:var(--muted);font-size:0.95rem}
+
+        .card{
+            background:var(--card);
+            border-radius:12px;
+            padding:18px;
+            box-shadow:0 6px 30px rgba(16,24,40,0.06);
+        }
+
+        form.payment{
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+
+        fieldset{
+            border:0;padding:0;margin:0;
+        }
+        label{display:block;font-size:0.85rem;margin-bottom:8px;color:#111827}
+        .grid{
+            display:grid;
+            gap:12px;
+        }
+        .cols-2{grid-template-columns:1fr 1fr}
+        .cols-3{grid-template-columns:1fr 1fr 1fr}
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select{
+            width:100%;
+            padding:10px 12px;
+            border-radius:8px;
+            border:1px solid #e6e9ee;
+            background:linear-gradient(180deg,var(--glass),transparent);
+            font-size:0.95rem;
+            outline:none;
+            transition:box-shadow .12s, border-color .12s;
+        }
+        input:focus, select:focus{border-color:var(--accent); box-shadow:0 6px 20px rgba(43,182,115,0.08)}
+
+        .muted{color:var(--muted);font-size:0.9rem}
+        .payment-methods{display:flex;gap:8px;flex-wrap:wrap}
+        .pm-btn{
+            padding:10px 12px;border-radius:10px;border:1px solid #e6e9ee;background:white;cursor:pointer;font-weight:600;
+        }
+        .pm-btn.active{border-color:var(--accent);box-shadow:0 6px 18px rgba(43,182,115,0.1);color:var(--accent)}
+
+        .order-summary{display:flex;flex-direction:column;gap:12px}
+        .item{display:flex;gap:12px;align-items:center}
+        .item img{width:64px;height:64px;border-radius:8px;object-fit:cover;border:1px solid #f1f3f5}
+        .item-info{flex:1}
+        .price{font-weight:700}
+
+        .summary-row{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+        .small{font-size:0.9rem;color:var(--muted)}
+        .total{font-size:1.1rem}
+
+        .pay-btn{
+            width:100%;
+            padding:12px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#5bd09d);
+            color:white;font-weight:700;font-size:1rem;cursor:pointer;
+            box-shadow:0 8px 30px rgba(43,182,115,0.12);
+        }
+        .pay-btn:disabled{opacity:0.6;cursor:not-allowed;box-shadow:none}
+
+        .note{font-size:0.85rem;color:var(--muted);margin-top:8px}
+
+        .small-muted{font-size:0.82rem;color:var(--muted)}
+        .error{color:var(--danger);font-size:0.85rem;margin-top:6px}
+
+        /* responsive */
+        @media (max-width:960px){
+            .container{grid-template-columns:1fr; padding-bottom:24px}
+        }
+
+        /* success toast */
+        .toast{
+            position:fixed;right:20px;bottom:20px;background:#0f172a;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.4);
+            transform:translateY(12px);opacity:0;transition:all .28s ease;pointer-events:none;
+        }
+        .toast.show{transform:translateY(0);opacity:1;pointer-events:auto}
+        .coupon{display:flex;gap:8px}
+        .coupon input{flex:1}
+        .applied{background:#ecfdf5;color:#065f46;padding:6px 8px;border-radius:8px;font-weight:700}
+
+        /* QR area */
+        .upi-qr {
+            display:flex;gap:12px;align-items:center;margin-top:8px;
+            flex-wrap:wrap;
+        }
+        .upi-qr img{
+            width:200px;height:200px;border-radius:8px;border:1px solid #eef2f6;background:white;
+            object-fit:contain;
+        }
+        .upi-qr .qr-info{max-width:220px;font-size:0.9rem;color:var(--muted)}
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <header class="brand">
+            <div class="logo" aria-hidden="true">fm</div>
+            <div>
+                <h1>freshmart — Checkout</h1>
+                <p class="lead">Secure payment for your grocery order</p>
+            </div>
+        </header>
+
+        <section class="card" aria-labelledby="billing-heading"></section>
+            <h2 id="billing-heading" style="margin:0 0 8px;font-size:1rem">Billing & payment</h2>
+            <form class="payment" id="paymentForm" novalidate>
+                <fieldset>
+                    <label for="fullname">Full name</label>
+                    <input id="fullname" name="fullname" type="text" placeholder="Jane Doe" autocomplete="name" required>
+                </fieldset>
+
+                <div class="grid cols-2">
+                    <label>
+                        <div class="small-muted">Email</div>
+                        <input id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required>
+                    </label>
+                    <label>
+                        <div class="small-muted">Phone</div>
+                        <input id="phone" name="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" required>
+                    </label>
+                </div>
+
+                <fieldset>
+                    <label for="address">Delivery address</label>
+                    <input id="address" name="address" type="text" placeholder="123 Market St, Apt 4" autocomplete="street-address" required>
+                </fieldset>
+
+                <fieldset>
+                    <label class="small-muted">Payment method</label>
+                    <div class="payment-methods" role="tablist" aria-label="Payment methods">
+                        <button type="button" class="pm-btn active" data-method="card" role="tab" aria-selected="true">Card</button>
+                        <button type="button" class="pm-btn" data-method="upi" role="tab" aria-selected="false">UPI</button>
+                        <button type="button" class="pm-btn" data-method="cod" role="tab" aria-selected="false">Cash on Delivery</button>
+                    </div>
+                </fieldset>
+
+                <div id="methodCard" class="card-method">
+                    <div class="grid cols-1" style="gap:10px;margin-top:6px">
+                        <label>
+                            <div class="small-muted">Card number</div>
+                            <input id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="4242 4242 4242 4242" required>
+                        </label>
+                        <div class="grid cols-3">
+                            <label>
+                                <div class="small-muted">Expiry (MM/YY)</div>
+                                <input id="cardExpiry" inputmode="numeric" maxlength="5" placeholder="08/26" required>
+                            </label>
+                            <label>
+                                <div class="small-muted">CVV</div>
+                                <input id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123" required>
+                            </label>
+                            <label>
+                                <div class="small-muted">Save card</div>
+                                <select id="saveCard" aria-label="Save card option">
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes (for faster checkout)</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div id="cardError" class="error" style="display:none"></div>
+                    </div>
+                </div>
+
+                <div id="methodUpi" class="card-method" style="display:none;margin-top:6px">
+                    <label>
+                        <div class="small-muted">UPI ID</div>
+                        <input id="upiId" placeholder="jane@bank" autocomplete="off">
+                    </label>
+
+                    <!-- QR container for UPI -->
+                    <div id="upiQrContainer" style="display:none;margin-top:10px">
+                        <div class="upi-qr">
+                            <img id="upiQr" src="data:image/png;base64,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" alt="UPI QR code" aria-hidden="false">
+                            <div class="qr-info">
+                                <div style="font-weight:700;margin-bottom:6px">Scan to pay</div>
+                                <div class="small-muted" id="qrDetails">Scan this QR using your UPI app. Amount will be pre-filled.</div>
+                                <div style="margin-top:8px;display:flex;gap:8px">
+                                    <button type="button" id="downloadQr" class="pm-btn" style="padding:8px 10px">Open QR</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="methodCod" class="card-method" style="display:none;margin-top:6px">
+                    <p class="small-muted">Pay with cash when your groceries are delivered.</p>
+                </div>
+
+                <div>
+                    <label class="small-muted">Have a coupon?</label>
+                    <div class="coupon" style="margin-top:6px">
+                        <input id="coupon" placeholder="ENTER10">
+                        <button type="button" id="applyCoupon" class="pm-btn" style="padding:10px 12px">Apply</button>
+                    </div>
+                    <div id="couponMsg" class="small-muted" style="margin-top:8px"></div>
+                </div>
+
+                <div style="display:flex;gap:12px;align-items:center;margin-top:6px"></div>
+                    <button id="pay" class="pay-btn" type="submit">Pay $43.50</button>
+                    <div class="note">Secure checkout • 256‑bit encrypted</div>
+                </div>
+
+            </form>
+        </section>
+
+        <aside class="card order-summary" aria-labelledby="order-heading">
+            <h3 id="order-heading" style="margin:0 0 6px">Order summary</h3>
+
+            <div id="itemsList">
+                <div class="item"></div>
+                    <img src="https://images.unsplash.com/photo-1604908177522-9b6a247c3b4c?q=80&w=160&auto=format&fit=crop&crop=faces" alt="Apples">
+                    <div class="item-info"></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div style="font-weight:700">Red Apples</div>
+                                <div class="small-muted">1.5 kg • fresh</div>
+                            </div>
+                            <div class="price">$8.50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item"></div>
+                    <img src="https://images.unsplash.com/photo-1546069901-eacef0df6022?q=80&w=160&auto=format&fit=crop&crop=faces" alt="Milk">
+                    <div class="item-info"></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center"></div>
+                            <div>
+                                <div style="font-weight:700">Organic Milk</div>
+                                <div class="small-muted">2 × 1L</div>
+                            </div>
+                            <div class="price">$7.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item"></div>
+                    <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=160&auto=format&fit=crop&crop=faces" alt="Bread">
+                    <div class="item-info">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div style="font-weight:700">Wholegrain Bread</div>
+                                <div class="small-muted">1 loaf</div>
+                            </div>
+                            <div class="price">$4.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid #eef2f6;margin:8px 0">
+
+            <div class="summary-row">
+                <div class="small-muted">Subtotal</div>
+                <div class="small-muted" id="subtotal">$19.50</div>
+            </div>
+            <div class="summary-row"></div>
+                <div class="small-muted">Delivery</div>
+                <div class="small-muted" id="delivery">$4.00</div>
+            </div>
+            <div class="summary-row">
+                <div class="small-muted">Discount</div>
+                <div class="small-muted" id="discount">-$0.00</div>
+            </div>
+
+            <div style="height:8px"></div>
+
+            <div class="summary-row total">
+                <div>Total</div>
+                <div id="totalAmount">$23.50</div>
+            </div>
+
+            <div class="note">Estimated delivery: 30-45 minutes</div>
+        </aside>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+        // Minimal interactive payment page script with UPI QR
+        (function(){
+            const methods = document.querySelectorAll('.pm-btn');
+            const methodCard = document.getElementById('methodCard');
+            const methodUpi = document.getElementById('methodUpi');
+            const methodCod = document.getElementById('methodCod');
+            const paymentForm = document.getElementById('paymentForm');
+            const payBtn = document.getElementById('pay');
+            const cardNumber = document.getElementById('cardNumber');
+            const cardExpiry = document.getElementById('cardExpiry');
+            const cardCvv = document.getElementById('cardCvv');
+            const cardError = document.getElementById('cardError');
+            const upiId = document.getElementById('upiId');
+            const couponInput = document.getElementById('coupon');
+            const applyCoupon = document.getElementById('applyCoupon');
+            const couponMsg = document.getElementById('couponMsg');
+            const subtotalEl = document.getElementById('subtotal');
+            const deliveryEl = document.getElementById('delivery');
+            const discountEl = document.getElementById('discount');
+            const totalEl = document.getElementById('totalAmount');
+            const toast = document.getElementById('toast');
+
+            const upiQrContainer = document.getElementById('upiQrContainer');
+            const upiQr = document.getElementById('upiQr');
+            const downloadQr = document.getElementById('downloadQr');
+
+            // sample order values
+            let subtotal = 19.50;
+            let delivery = 4.00;
+            let discount = 0;
+            let currentMethod = 'card';
+            let couponApplied = null;
+
+            function updateTotals(){
+                subtotalEl.textContent = formatMoney(subtotal);
+                deliveryEl.textContent = formatMoney(delivery);
+                discountEl.textContent = (discount ? '-' + formatMoney(discount) : '-$0.00');
+                totalEl.textContent = formatMoney(Math.max(0, subtotal + delivery - discount));
+                payBtn.textContent = (currentMethod === 'cod' ? 'Place order ($' + (subtotal+delivery-discount).toFixed(2) + ')' : 'Pay ' + formatMoney(subtotal + delivery - discount));
+                // update QR (amount may change)
+                updateUpiQr();
+            }
+
+            function formatMoney(v){ return '$' + Number(v).toFixed(2); }
+
+            updateTotals();
+
+            methods.forEach(btn=>{
+                btn.addEventListener('click', ()=>{
+                    methods.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false') });
+                    btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+                    currentMethod = btn.dataset.method;
+                    methodCard.style.display = (currentMethod === 'card') ? '' : 'none';
+                    methodUpi.style.display = (currentMethod === 'upi') ? '' : 'none';
+                    methodCod.style.display = (currentMethod === 'cod') ? '' : 'none';
+                    updateUpiQr();
+                });
+            });
+
+            // format card inputs
+            cardNumber.addEventListener('input', (e)=>{
+                let v = e.target.value.replace(/\D/g,'').slice(0,16);
+                v = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+                e.target.value = v;
+            });
+            cardExpiry.addEventListener('input', (e)=>{
+                let v = e.target.value.replace(/\D/g,'').slice(0,4);
+                if (v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+                e.target.value = v;
+            });
+            cardCvv.addEventListener('input', (e)=>{
+                e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+            });
+
+            // coupon logic (simple)
+            applyCoupon.addEventListener('click', ()=>{
+                const code = couponInput.value.trim().toUpperCase();
+                if(!code){ couponMsg.textContent = 'Enter a coupon code.'; return; }
+                // demo coupons
+                if(code === 'FRESH10' && !couponApplied){
+                    discount = 10;
+                    couponApplied = code;
+                    couponMsg.innerHTML = '<span class="applied">FRESH10 applied: $10 off</span>';
+                } else if(code === 'SAVE5' && !couponApplied){
+                    discount = 5;
+                    couponApplied = code;
+                    couponMsg.innerHTML = '<span class="applied">SAVE5 applied: $5 off</span>';
+                } else if (couponApplied === code){
+                    couponMsg.textContent = 'Coupon already applied.';
+                } else {
+                    couponMsg.textContent = 'Invalid coupon.';
+                }
+                updateTotals();
+            });
+
+            // basic Luhn check for card
+            function luhnCheck(number){
+                const digits = number.replace(/\s+/g,'');
+                if(!/^\d{13,16}$/.test(digits)) return false;
+                let sum = 0, alt = false;
+                for(let i = digits.length - 1; i >= 0; i--){
+                    let n = parseInt(digits[i],10);
+                    if(alt){ n *= 2; if(n>9) n -= 9; }
+                    sum += n; alt = !alt;
+                }
+                return (sum % 10) === 0;
+            }
+
+            function validateCardFields(){
+                cardError.style.display = 'none';
+                if(currentMethod !== 'card') return true;
+                if(!luhnCheck(cardNumber.value)){
+                    cardError.style.display = 'block';
+                    cardError.textContent = 'Invalid card number.';
+                    return false;
+                }
+                // expiry MM/YY
+                const exp = cardExpiry.value.split('/');
+                if(exp.length !== 2){ cardError.style.display='block'; cardError.textContent='Invalid expiry.'; return false; }
+                const mm = parseInt(exp[0],10), yy = parseInt(exp[1],10);
+                if(isNaN(mm) || isNaN(yy) || mm < 1 || mm > 12){ cardError.style.display='block'; cardError.textContent='Invalid expiry.'; return false; }
+                // simple expiry check
+                const now = new Date();
+                const year = now.getFullYear() % 100;
+                const month = now.getMonth() + 1;
+                if(yy < year || (yy === year && mm < month)){ cardError.style.display='block'; cardError.textContent='Card expired.'; return false; }
+                if(!/^\d{3,4}$/.test(cardCvv.value)){ cardError.style.display='block'; cardError.textContent='Invalid CVV.'; return false; }
+                return true;
+            }
+
+            // show toast
+            function showToast(msg, success=true){
+                toast.textContent = msg;
+                toast.style.background = success ? '#0f172a' : '#3b0c0c';
+                toast.classList.add('show');
+                setTimeout(()=>toast.classList.remove('show'), 3500);
+            }
+
+            // UPI QR generation using Google Chart API (simple approach)
+            function updateUpiQr(){
+                if(currentMethod !== 'upi'){ upiQrContainer.style.display = 'none'; return; }
+                const id = upiId.value.trim();
+                if(!id){ upiQrContainer.style.display = 'none'; return; }
+                const amount = (Math.max(0, subtotal + delivery - discount)).toFixed(2);
+                // Basic UPI deep link payload
+                const fullname = document.getElementById('fullname').value || 'Customer';
+                const payload = `upi://pay?pa=${encodeURIComponent(id)}&pn=${encodeURIComponent(fullname)}&am=${encodeURIComponent(amount)}&cu=INR`;
+                const qrSrc = 'https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=' + encodeURIComponent(payload);
+                upiQr.src = qrSrc;
+                document.getElementById('qrDetails').textContent = `UPI ID: ${id} • Amount: ${amount}`;
+                upiQrContainer.style.display = 'block';
+            }
+
+            upiId.addEventListener('input', updateUpiQr);
+
+            // open QR in new tab for saving (cross-origin images may block canvas download)
+            downloadQr.addEventListener('click', ()=>{
+                if(upiQr.src) window.open(upiQr.src, '_blank');
+            });
+
+            paymentForm.addEventListener('submit', (e)=>{
+                e.preventDefault();
+                // basic form validity
+                if(!paymentForm.checkValidity()){
+                    showToast('Please fill in required fields.', false);
+                    return;
+                }
+                // payment-specific validation
+                if(currentMethod === 'card'){
+                    if(!validateCardFields()) return;
+                    // mask card number for display
+                    const masked = '**** **** **** ' + cardNumber.value.replace(/\s/g,'').slice(-4);
+                    // simulate processing
+                    payBtn.disabled = true;
+                    payBtn.textContent = 'Processing...';
+                    setTimeout(()=>{
+                        payBtn.disabled = false;
+                        updateTotals();
+                        showToast('Payment successful — ' + masked);
+                        payBtn.textContent = 'Pay ' + formatMoney(subtotal + delivery - discount);
+                        paymentForm.reset();
+                        couponMsg.textContent = '';
+                        couponApplied = null;
+                        discount = 0;
+                        updateTotals();
+                    }, 1200);
+                } else if (currentMethod === 'upi'){
+                    if(!upiId.value.trim()){
+                        showToast('Enter a valid UPI ID.', false);
+                        return;
+                    }
+                    payBtn.disabled = true;
+                    payBtn.textContent = 'Redirecting...';
+                    setTimeout(()=>{
+                        payBtn.disabled = false;
+                        showToast('UPI payment initiated to ' + upiId.value);
+                        paymentForm.reset();
+                        updateTotals();
+                    }, 900);
+                } else if (currentMethod === 'cod'){
+                    payBtn.disabled = true;
+                    payBtn.textContent = 'Placing order...';
+                    setTimeout(()=>{
+                        payBtn.disabled = false;
+                        showToast('Order placed. Pay on delivery.');
+                        paymentForm.reset();
+                        updateTotals();
+                    }, 900);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

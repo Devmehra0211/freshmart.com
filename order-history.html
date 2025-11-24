@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order History | FreshMart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* 🌱 Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      color: #333;
+      min-height: 100vh;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 🌿 Header */
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #2e7d32;
+      font-weight: 700;
+    }
+
+    header p {
+      color: #666;
+      font-size: 1rem;
+      margin-top: 5px;
+    }
+
+    /* 👤 Profile Section */
+    .profile-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 20px 30px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 95%;
+      max-width: 1000px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+
+    .profile-info h2 {
+      color: #2e7d32;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    .profile-info p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .summary {
+      display: flex;
+      gap: 20px;
+    }
+
+    .summary-card {
+      background: linear-gradient(135deg, #a5d6a7, #81c784);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      min-width: 100px;
+      transition: 0.3s;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .summary-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .summary-card p {
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    /* 🔎 Controls */
+    .controls {
+      width: 95%;
+      max-width: 1000px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 20px 0;
+      gap: 10px;
+    }
+
+    .controls input, .controls select {
+      padding: 12px;
+      border: 1px solid #c8e6c9;
+      border-radius: 12px;
+      font-size: 14px;
+      width: 48%;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .controls input:focus, .controls select:focus {
+      border-color: #2e7d32;
+      box-shadow: 0 0 8px rgba(46,125,50,0.3);
+    }
+
+    /* 📋 Order Table */
+    .order-table {
+      width: 95%;
+      max-width: 1000px;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    th {
+      background: #2e7d32;
+      color: white;
+      padding: 14px;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: #f1f8e9;
+      transition: 0.3s;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .delivered { background: #c8e6c9; color: #256029; }
+    .pending { background: #fff9c4; color: #8d6e63; }
+    .cancelled { background: #ffcdd2; color: #b71c1c; }
+    .processing { background: #bbdefb; color: #0d47a1; }
+
+    .total {
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    /* 🌐 Responsive */
+    @media (max-width: 768px) {
+      .profile-card, .controls, .order-table {
+        width: 100%;
+      }
+
+      .controls input, .controls select {
+        width: 100%;
+      }
+
+      th, td {
+        font-size: 13px;
+      }
+
+      .summary {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌿 Header -->
+  <header>
+    <h1>🛒 FreshMart</h1>
+    <p>Your Order History Dashboard</p>
+  </header>
+
+  <!-- 👤 Profile Section -->
+  <div class="profile-card">
+    <div class="profile-info">
+      <h2>Welcome, Dev Mehra</h2>
+      <p>Email: dev.mehra@example.com</p>
+      <p>Member Since: March 2023</p>
+    </div>
+    <div class="summary">
+      <div class="summary-card">
+        <h3>12</h3>
+        <p>Orders</p>
+      </div>
+      <div class="summary-card">
+        <h3>₹8,450</h3>
+        <p>Total Spent</p>
+      </div>
+      <div class="summary-card">
+        <h3>9</h3>
+        <p>Delivered</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔍 Search & Filter -->
+  <div class="controls">
+    <input type="text" id="searchBox" placeholder="🔍 Search by Order ID or Item..." />
+    <select id="filterStatus">
+      <option value="all">All Status</option>
+      <option value="delivered">Delivered</option>
+      <option value="pending">Pending</option>
+      <option value="processing">Processing</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div>
+
+  <!-- 📋 Order Table -->
+  <table class="order-table" id="orderTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Date</th>
+        <th>Items</th>
+        <th>Total (₹)</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>#FM1234</td>
+        <td>10 Oct 2025</td>
+        <td>Fresh Apples, Milk, Bread</td>
+        <td class="total">₹560.00</td>
+        <td><span class="status delivered">Delivered</span></td>
+      </tr>
+      <tr>
+        <td>#FM1235</td>
+        <td>12 Oct 2025</td>
+        <td>Organic Vegetables, Cheese</td>
+        <td class="total">₹740.00</td>
+        <td><span class="status pending">Pending</span></td>
+      </tr>
+      <tr>
+        <td>#FM1236</td>
+        <td>13 Oct 2025</td>
+        <td>Rice Bag, Cooking Oil</td>
+        <td class="total">₹980.00</td>
+        <td><span class="status processing">Processing</span></td>
+      </tr>
+      <tr>
+        <td>#FM1237</td>
+        <td>13 Oct 2025</td>
+        <td>Eggs, Yogurt</td>
+        <td class="total">₹320.00</td>
+        <td><span class="status cancelled">Cancelled</span></td>
+      </tr>
+      <tr>
+        <td>#FM1238</td>
+        <td>14 Oct 2025</td>
+        <td>Butter, Flour, Honey</td>
+        <td class="total">₹890.00</td>
+        <td><span class="status delivered">Delivered</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ⚙️ JS Filtering Logic -->
+  <script>
+    const searchBox = document.getElementById("searchBox");
+    const filterStatus = document.getElementById("filterStatus");
+    const rows = document.querySelectorAll("#orderTable tbody tr");
+
+    function filterOrders() {
+      const searchValue = searchBox.value.toLowerCase();
+      const statusValue = filterStatus.value;
+
+      rows.forEach(row => {
+        const id = row.cells[0].textContent.toLowerCase();
+        const items = row.cells[2].textContent.toLowerCase();
+        const status = row.cells[4].textContent.toLowerCase();
+
+        const matchesSearch = id.includes(searchValue) || items.includes(searchValue);
+        const matchesStatus = statusValue === "all" || status.includes(statusValue);
+
+        row.style.display = matchesSearch && matchesStatus ? "" : "none";
+      });
+    }
+
+    searchBox.addEventListener("input", filterOrders);
+    filterStatus.addEventListener("change", filterOrders);
+  </script>
+
+</body>
+</html>

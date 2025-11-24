@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Careers at FreshMart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f8f6; }
+        header {
+            background: linear-gradient(90deg, #2ecc71 60%, #27ae60 100%);
+            color: #fff;
+            padding: 40px 0 30px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(44,204,113,0.08);
+        }
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav a {
+            color: #27ae60;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 500;
+            font-size: 1.05em;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: #219150; }
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+        }
+        h1 { margin: 0 0 10px; font-size: 2.5em; }
+        h2 { color: #27ae60; margin-top: 40px; }
+        .job-listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+        .job-card {
+            background: #f7f7f7;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(44,204,113,0.07);
+            padding: 24px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+            position: relative;
+        }
+        .job-title {
+            font-weight: bold;
+            font-size: 1.25em;
+            color: #219150;
+            margin-bottom: 8px;
+        }
+        .job-details {
+            font-size: 0.98em;
+            color: #444;
+            margin-bottom: 14px;
+        }
+        .job-meta {
+            font-size: 0.93em;
+            color: #888;
+            margin-bottom: 12px;
+        }
+        .apply-btn {
+            background: linear-gradient(90deg, #27ae60 70%, #2ecc71 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(44,204,113,0.11);
+            transition: background 0.2s;
+            align-self: flex-start;
+        }
+        .apply-btn:hover { background: #219150; }
+        .filters {
+            margin: 25px 0 10px 0;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .filters select, .filters input {
+            padding: 7px 12px;
+            border-radius: 4px;
+            border: 1px solid #cceede;
+            font-size: 1em;
+        }
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 18px 0 0 0;
+        }
+        .benefit {
+            background: #eafaf1;
+            border-radius: 6px;
+            padding: 18px 14px;
+            color: #219150;
+            font-weight: 500;
+            box-shadow: 0 1px 4px rgba(44,204,113,0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .benefit-icon {
+            font-size: 1.5em;
+        }
+        .apply-section {
+            background: #f7f7f7;
+            border-radius: 8px;
+            padding: 22px 18px;
+            margin-top: 30px;
+            box-shadow: 0 2px 8px rgba(44,204,113,0.07);
+        }
+        .apply-section a { color: #27ae60; text-decoration: underline; }
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 24px 0;
+            background: #fff;
+            margin-top: 40px;
+            border-top: 1px solid #eafaf1;
+        }
+        @media (max-width: 600px) {
+            main { padding: 18px 6px; }
+            .job-listings { grid-template-columns: 1fr; }
+            .benefits-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Careers at FreshMart</h1>
+        <p>Join our team and help us deliver freshness every day!</p>
+    </header>
+    <nav>
+        <a href="Index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <main>
+        <h2>Current Openings</h2>
+        <div class="filters">
+            <select>
+                <option>All Departments</option>
+                <option>Front End</option>
+                <option>Stock & Inventory</option>
+                <option>Produce</option>
+                <option>Management</option>
+            </select>
+            <select>
+                <option>All Types</option>
+                <option>Full-Time</option>
+                <option>Part-Time</option>
+                <option>Internship</option>
+            </select>
+            <input type="text" placeholder="Search jobs..." />
+        </div>
+        <div class="job-listings">
+            <div class="job-card">
+                <div class="job-title">Cashier</div>
+                <div class="job-meta">Department: Front End | Type: Part-Time</div>
+                <div class="job-details">Provide excellent customer service, handle transactions, and assist shoppers at checkout.</div>
+                <a href="mailto:careers@freshmart.com?subject=Application%20for%20Cashier" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Stock Associate</div>
+                <div class="job-meta">Department: Stock & Inventory | Type: Full-Time</div>
+                <div class="job-details">Restock shelves, maintain inventory, and ensure the store is organized and clean.</div>
+                <a href="mailto:careers@freshmart.com?subject=Application%20for%20Stock%20Associate" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Produce Manager</div>
+                <div class="job-meta">Department: Produce | Type: Full-Time</div>
+                <div class="job-details">Oversee the produce section, manage orders, and ensure quality and freshness of products.</div>
+                <a href="mailto:careers@freshmart.com?subject=Application%20for%20Produce%20Manager" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Store Supervisor</div>
+                <div class="job-meta">Department: Management | Type: Full-Time</div>
+                <div class="job-details">Lead store operations, supervise staff, and ensure customer satisfaction.</div>
+                <a href="mailto:careers@freshmart.com?subject=Application%20for%20Store%20Supervisor" class="apply-btn">Apply Now</a>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Intern - Marketing</div>
+                <div class="job-meta">Department: Marketing | Type: Internship</div>
+                <div class="job-details">Assist with marketing campaigns, social media, and community events.</div>
+                <a href="mailto:careers@freshmart.com?subject=Application%20for%20Marketing%20Intern" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+        <h2>Why Work With Us?</h2>
+        <div class="benefits-list">
+            <div class="benefit"><span class="benefit-icon">&#128101;</span> Friendly and supportive team environment</div>
+            <div class="benefit"><span class="benefit-icon">&#128200;</span> Opportunities for growth and advancement</div>
+            <div class="benefit"><span class="benefit-icon">&#128176;</span> Employee discounts and benefits</div>
+            <div class="benefit"><span class="benefit-icon">&#128337;</span> Flexible schedules</div>
+            <div class="benefit"><span class="benefit-icon">&#127919;</span> Training and development programs</div>
+            <div class="benefit"><span class="benefit-icon">&#127968;</span> Modern, clean work environment</div>
+        </div>
+        <h2>How to Apply</h2>
+        <div class="apply-section">
+            <p>Email your resume and cover letter to <a href="mailto:careers@freshmart.com">careers@freshmart.com</a> or click "Apply Now" on your desired position.</p>
+            <p>For questions, call us at <a href="tel:+1234567890">+1 (234) 567-890</a> or visit our store for more information.</p>
+        </div>
+    </main>
+    <footer>
+        &copy; 2024 FreshMart Supermarket. All rights reserved.
+    </footer>
+</body>
+</html>
